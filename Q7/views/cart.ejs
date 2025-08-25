@@ -1,0 +1,6 @@
+<h1>Your Cart</h1>
+<ul>
+  <% user.cart.forEach(item => { %>
+    <li><%= item.product.name %> - ₹<%= item.product.price %></li>
+  <% }) %>
+</ul>

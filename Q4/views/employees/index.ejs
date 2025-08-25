@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<h2>Employees List</h2>
+<a href="/admin/employees/add">Add Employee</a>
+<table border="1" cellpadding="6">
+  <tr><th>EmpID</th><th>Name</th><th>Email</th><th>Gross</th><th>Net</th><th>Actions</th></tr>
+  <% if (employees && employees.length) { %>
+    <% employees.forEach(emp => { %>
+      <tr>
+        <td><%= emp.empId %></td>
+        <td><%= emp.name %></td>
+        <td><%= emp.email %></td>
+        <td><%= emp.gross %></td>
+        <td><%= emp.net %></td>
+        <td>
+          <a href="/admin/employees/edit/<%= emp._id %>">Edit</a>
+          <form action="/admin/employees/delete/<%= emp._id %>" method="POST" style="display:inline">
+            <button type="submit" onclick="return confirm('Delete?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  <% } else { %>
+    <tr><td colspan="6">No employees found</td></tr>
+  <% } %>
+</table>
+<%- include('../partials/footer') %>

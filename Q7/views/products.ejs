@@ -1,0 +1,8 @@
+<h1>Products</h1>
+<ul>
+  <% products.forEach(p => { %>
+    <li>
+      <a href="/q7/products/<%= p._id %>"><%= p.name %></a> - ₹<%= p.price %>
+    </li>
+  <% }) %>
+</ul>

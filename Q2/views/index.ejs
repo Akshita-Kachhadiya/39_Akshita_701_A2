@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Home</title>
+</head>
+<body>
+  <h1>Welcome to Express Login App</h1>
+  <% if (loggedIn) { %>
+    <p>You are logged in. <a href="/dashboard">Go to Dashboard</a> | <a href="/logout">Logout</a></p>
+  <% } else { %>
+    <p><a href="/login">Login</a></p>
+  <% } %>
+</body>
+</html>

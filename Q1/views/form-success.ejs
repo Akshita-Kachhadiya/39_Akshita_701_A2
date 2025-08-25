@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Successful</title>
+</head>
+
+<body>
+  <h1>Registration Successful</h1>
+  <table border="1">
+    <tr>
+      <th>Field</th>
+      <th>Value</th>
+    </tr>
+    <tr>
+      <td>Username</td>
+      <td>
+        <%= formData.username %>
+      </td>
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td>
+        <%= formData.email %>
+      </td>
+    </tr>
+    <tr>
+      <td>Gender</td>
+      <td>
+        <%= formData.gender %>
+      </td>
+    </tr>
+    <tr>
+      <td>Hobbies</td>
+      <td>
+        <%= formData.hobbies.join(', ') %></td></tr>
+    <tr><td>Profile Picture</td><td><img src="/<%= profilePicPath.replace(/^uploads\//, ' uploads/') %>" alt="Profile
+          Picture" width="100">
+      </td>
+    </tr>
+    <tr>
+      <td>Other Pictures</td>
+      <td>
+        <% otherPicsPaths.forEach(function(pic) { %>
+          <img src="/<%= pic %>" alt="Other Picture" width="100">
+          <% }); %>
+      </td>
+    </tr>
+  </table>
+  <a href="/download">Download Data</a>
+</body>
+
+</html>

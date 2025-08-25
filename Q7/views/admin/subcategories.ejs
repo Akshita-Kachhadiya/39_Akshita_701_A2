@@ -1,0 +1,16 @@
+<h1>Manage Subcategories</h1>
+<form method="POST" action="/Q7/admin/subcategories">
+  <input type="text" name="name" placeholder="Subcategory Name" />
+  <select name="categoryId">
+    <% categories.forEach(c => { %>
+      <option value="<%= c._id %>"><%= c.name %></option>
+    <% }) %>
+  </select>
+  <button type="submit">Add</button>
+</form>
+
+<ul>
+  <% subcategories.forEach(sc => { %>
+    <li><%= sc.name %> (Category: <%= sc.categoryId.name %>)</li>
+  <% }) %>
+</ul>

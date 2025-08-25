@@ -1,0 +1,7 @@
+<h1>Manage Products</h1>
+<a href="/Q7/admin/products/new">Add Product</a>
+<ul>
+  <% products.forEach(p => { %>
+    <li><%= p.name %> (₹<%= p.price %>)</li>
+  <% }) %>
+</ul>

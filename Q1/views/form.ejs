@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+</head>
+<body>
+  <h1>Registration Form</h1>
+  <form action="/submit" method="POST" enctype="multipart/form-data">
+    <label for="username">Username:</label>
+    <input type="text" name="username" id="username" value="<%= formData.username || '' %>">
+    <p style="color:red;"><%= errors.username ? errors.username.msg : '' %></p>
+
+    <label for="password">Password:</label>
+    <input type="password" name="password" id="password">
+    <p style="color:red;"><%= errors.password ? errors.password.msg : '' %></p>
+
+    <label for="confirmPassword">Confirm Password:</label>
+    <input type="password" name="confirmPassword" id="confirmPassword">
+    <p style="color:red;"><%= errors.confirmPassword ? errors.confirmPassword.msg : '' %></p>
+
+    <label for="email">Email:</label>
+    <input type="email" name="email" id="email" value="<%= formData.email || '' %>">
+    <p style="color:red;"><%= errors.email ? errors.email.msg : '' %></p>
+
+    <label>Gender:</label>
+    <input type="radio" name="gender" value="male" <%= formData.gender === 'male' ? 'checked' : '' %> /> Male
+    <input type="radio" name="gender" value="female" <%= formData.gender === 'female' ? 'checked' : '' %> /> Female
+    <p style="color:red;"><%= errors.gender ? errors.gender.msg : '' %></p>
+
+    <label>Hobbies:</label>
+    <input type="checkbox" name="hobbies" value="reading" <%= formData.hobbies && formData.hobbies.includes('reading') ? 'checked' : '' %> /> Reading
+    <input type="checkbox" name="hobbies" value="travelling" <%= formData.hobbies && formData.hobbies.includes('travelling') ? 'checked' : '' %> /> Travelling
+    <input type="checkbox" name="hobbies" value="sports" <%= formData.hobbies && formData.hobbies.includes('sports') ? 'checked' : '' %> /> Sports
+    <p style="color:red;"><%= errors.hobbies ? errors.hobbies.msg : '' %></p>
+
+    <label for="profilePic">Profile Picture:</label>
+    <input type="file" name="profilePic" id="profilePic">
+    <p style="color:red;"><%= errors.profilePic ? errors.profilePic.msg : '' %></p>
+
+    <label for="otherPics">Other Pictures:</label>
+    <input type="file" name="otherPics" id="otherPics" multiple>
+    <p style="color:red;"><%= errors.otherPics ? errors.otherPics.msg : '' %></p>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

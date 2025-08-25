@@ -1,0 +1,17 @@
+<h1>Add Product</h1>
+<form method="POST" action="/Q7/admin/products">
+  <input type="text" name="name" placeholder="Name" />
+  <input type="number" name="price" placeholder="Price" />
+  <textarea name="description" placeholder="Description"></textarea>
+  <select name="categoryId">
+    <% categories.forEach(c => { %>
+      <option value="<%= c._id %>"><%= c.name %></option>
+    <% }) %>
+  </select>
+  <select name="subcategoryId">
+    <% subcategories.forEach(sc => { %>
+      <option value="<%= sc._id %>"><%= sc.name %></option>
+    <% }) %>
+  </select>
+  <button type="submit">Save</button>
+</form>

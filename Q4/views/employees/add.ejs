@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+<h2><%= employee ? 'Edit' : 'Add' %> Employee</h2>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form method="POST" action="<%= employee ? ('/admin/employees/edit/' + employee._id) : '/admin/employees/add' %>">
+  <label>Name</label><br>
+  <input name="name" value="<%= employee ? employee.name : '' %>" required><br>
+  <label>Email</label><br>
+  <input type="email" name="email" value="<%= employee ? employee.email : '' %>" required><br>
+  <label>Basic</label><br>
+  <input type="number" name="basic" value="<%= employee ? employee.basic : '' %>" required><br>
+  <label>HRA</label><br>
+  <input type="number" name="hra" value="<%= employee ? employee.hra : 0 %>"><br>
+  <label>Allowances</label><br>
+  <input type="number" name="allowances" value="<%= employee ? employee.allowances : 0 %>"><br><br>
+  <button type="submit"><%= employee ? 'Update' : 'Add' %></button>
+</form>
+<%- include('../partials/footer') %>
